@@ -672,6 +672,10 @@ run_cmd do
   let highBorder ← visit ``ThinMatmul.Border.columns_ceil
   unless highBorder.contains ``ThinMatmul.Border.cyclic &&
       highBorder.contains ``ThinMatmul.Border.all_shapes do throwError "Missing permutation or full rank theorem for the column specialization"
+  let sharpBorder ← visit ``ThinMatmul.Border.fixed_rank
+  for nm in #[``ThinMatmul.Cascade.universal_thin, ``ThinMatmul.Border.ExactTerms.ranked,
+      ``ThinMatmul.Border.Ranked.area] do
+    unless sharpBorder.contains nm do throwError "Missing from the fixed-width rank proof: {nm}"
   let lowBorder ← visit ``ThinMatmul.Border.Grow.border_floor_bound
   unless lowBorder.contains ``ThinMatmul.Border.Grow.border_square do throwError "Missing square threshold rank bound"
   logInfo "The column rank estimates cover every width, including a largest third dimension."
@@ -1405,6 +1409,8 @@ run_cmd do
 #print axioms ThinMatmul.Border.Tree.error
 #print axioms ThinMatmul.Border.Tree.partition
 #print axioms ThinMatmul.Border.Ranked.iff
+#print axioms ThinMatmul.Border.Ranked.area
+#print axioms ThinMatmul.Border.fixed_rank
 #print axioms ThinMatmul.Border.border_seed
 #print axioms ThinMatmul.OneGrid.finite_list
 #print axioms ThinMatmul.OneGrid.Square.product_eq

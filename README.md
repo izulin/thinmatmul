@@ -50,6 +50,7 @@ for $\beta$ in any bounded interval starting at $1/2$.
 | Result | Guarantee | Lean statement |
 | --- | --- | --- |
 | [Theorem 1.1](main.pdf#page=3) | Quadratic work for fixed $0 \leq \beta < 1/2$ | [fixed_width](formalization/lean-real/Theorem11.lean) |
+| [Below the threshold](main.pdf#page=12) | Rank and border rank $(1+o(1))N^2$ for fixed $0 \leq \beta < 1/2$ | [Border.fixed_rank](formalization/lean-real/SeedAlmost.lean) |
 | [Corollary 1.2](main.pdf#page=4) | $N^{1+\beta+1/(4\beta)+O(h^{2/5})}$ field operations for $\beta \geq 1/2$ | [Aspect.above](formalization/lean-real/ColumnRange.lean) |
 | [Theorem 1.3](main.pdf#page=4) | Border rank at most $(2+o(1))N^2$ at the threshold | [Border.Grow.border_threshold](formalization/lean-real/GrowResult.lean) |
 | [Theorem 1.4](main.pdf#page=4) | Border rank for all shapes, including $N^{9/4}2^{O((\log\log N)^2)}$ for square matrices | [Border.all_shapes](formalization/lean-real/BorderComplete.lean) |

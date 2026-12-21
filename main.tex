@@ -644,8 +644,9 @@ of the coordinate generators in these coordinates.
 \addcontentsline{toc}{section}{Lean formalization}
 
 We have formalized the arithmetic bounds (Theorem~\ref{th:fixed} and
-Corollary~\ref{cor:above}) and the border rank bounds
-(Theorems~\ref{th:border-half} and~\ref{th:border}) in Lean~4.
+Corollary~\ref{cor:above}), the matching rank and border rank
+bounds for fixed $0\le\beta<1/2$, and the border rank bounds of
+Theorems~\ref{th:border-half} and~\ref{th:border} in Lean~4.
 For Theorem~\ref{th:fixed} the Lean proofs use alternative
 constructions of the short list. The Lean sources, a
 \href{https://github.com/izulin/thinmatmul/blob/main/formalization/lean/PROOF-MAP.md}{guide to the proofs}
@@ -753,6 +754,7 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
   x=88pt,y=-49pt,>=stealth,
   box/.style={draw=black!45,rounded corners=2pt,align=center,
               font=\small,inner sep=2pt,minimum width=78pt,minimum height=34pt},
+  compact/.style={box,minimum width=68pt},
   result/.style={box,minimum height=41pt,draw=blue!30!black,fill=blue!4},
   input/.style={align=center,font=\small,inner sep=3pt,fill=white},
   wide/.style={minimum width=166pt},
@@ -763,16 +765,20 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
    {\textbf{Balancing the gains}\\Lemmas~\ref{lem:balance} and~\ref{lem:harmonic}};
 \node[box,wide] (copies) at (.5,1)
    {\textbf{Counting copies}\\Lemma~\ref{lem:border-interval} and \eqnumref{eq:border-return}};
-\node[box] (panels) at (2,1)
-   {\textbf{Panels}\\\ref{lem:panel-seed}, \ref{lem:scans}};
+\node[box] (scans) at (2,1)
+   {\textbf{Shared scans}\\\ref{lem:packets} $\to$ \ref{lem:scans}};
 \node[box,wide] (pack) at (3.5,1)
    {\textbf{Packing and transforms}\\Lemmas~\ref{lem:digits}, \ref{lem:pack} and~\ref{lem:transforms}};
-\node[box] (seed) at (1,2)
+\node[compact] (seed) at (1,2)
    {\textbf{Gains}\\\ref{lem:border-tail} and \eqnumref{eq:area-share}};
-\node[box] (list) at (2,2.5)
-   {\textbf{Short list}\\\cite{zhou-wang-2026-rectangular-rings}, \ref{lem:finite-list}};
-\node[box] (integer) at (3,2.5)
-   {\textbf{Integer list}\\\ref{lem:map} $\to$ \ref{lem:base} $\to$ \ref{lem:improve}};
+\node[compact] (panels) at (2,2)
+   {\textbf{Panels}\\Lemma~\ref{lem:panel-seed}};
+\node[compact] (list) at (2,2.95)
+   {\textbf{Short list}\\Lemma~\ref{lem:finite-list}};
+\node[compact] (integer) at (3,2)
+   {\textbf{Integer list}\\\ref{lem:map} $\to$ \ref{lem:base}};
+\node[compact] (combine) at (3,2.95)
+   {\textbf{Combining}\\Lemma~\ref{lem:improve}};
 \node[box] (general) at (4,2.5)
    {\textbf{Theorem~\ref{th:curved}}\\Fixed shapes};
 \node[result] (shapes) at (0,4)
@@ -780,7 +786,7 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
 \node[result] (threshold) at (1,4)
    {\textbf{Theorem~\ref{th:border-half}}\\Border rank\\Threshold};
 \node[result] (fixed) at (2,4)
-   {\textbf{Theorem~\ref{th:fixed}}\\$O(N^2)$ work\\Fixed $\beta<1/2$};
+   {\textbf{Theorem~\ref{th:fixed}}\\$O(N^2)$ work\\Both ranks\\$(1+o(1))N^2$};
 \node[result] (below) at (3,4)
    {\textbf{\ref{th:scalar} and~\ref{th:rank}}\\Circuit costs\\Gap bounds};
 \node[result] (above) at (4,4)
@@ -792,25 +798,31 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
    node[input]{Three gains\\(Lemma~\ref{lem:border-gains})} (shapes.north);
 \draw[edge] (seed.south -| threshold) --
    node[input]{Balancing\\and symmetry} (threshold.north);
-\foreach \src/\dest in {pack/integer,pack/general,panels/list}
+\foreach \src/\dest in {pack/integer,pack/general,scans/panels,integer/combine}
   \draw[edge] (\src.south -| \dest) -- (\dest.north);
 \draw[edge] (copies.south -| threshold) -- (seed.north -| threshold);
-\draw[edge] (panels.south) -- ++(0,-6pt) -| ([xshift=24pt]seed.north);
-\foreach \src/\dest in {list/fixed,integer/below,general/above}
+\draw[edge] ([xshift=25pt]scans.south) -- ++(0,-7pt) -| ([xshift=-24pt]integer.north);
+\draw[edge] (scans.west) -- (1.5,1) |- (list.west);
+\draw[edge,preaction={draw=white,line width=3pt,-}] (panels.west) -- (seed.east);
+\draw[edge] (panels.east) -- (2.5,2) -- (2.5,3.37) -| ([xshift=26pt]fixed.north);
+\fill[black!75] (2.5,2.95) circle[radius=1pt];
+\draw[edge] (2.5,2.95) -- (combine.west);
+\foreach \src/\dest in {list/fixed,combine/below,general/above}
   \draw[edge] (\src) -- (\dest);
 \end{tikzpicture}}
 \par\medskip
 {\small\noindent
-Section~\ref*{sec:scalar} applies the work register of
+For fixed $0\le\beta<1/2$, Theorem~\ref{th:fixed} bounds rank and
+border rank. Both are at least $N^2$ since one column gives a
+flattening $u^h I_{N^2}+O(u^{h+1})$ of full rank over $F(u)$.
+Lemma~\ref{lem:finite-list} applies the work register of
 \cite{uznanski-2026-min-max} to the first forms of \cite{zhou-wang-2026-rectangular-rings}.
-Balancing between roots, symmetry and the Littlewood--Offord
-inequality give Theorem~\ref{th:border-half}.
+Balancing, symmetry and Littlewood--Offord give Theorem~\ref{th:border-half}.
 Only Theorem~\ref{th:border} uses the Poisson process of Lemma~\ref{lem:border-gains}.
 Lemmas~\ref{lem:harmonic} and~\ref{lem:digits} reuse the gain table in
 Lemma~\ref{lem:ordinary} and the agreement test in Lemma~\ref{lem:border-interval}, respectively.
-In Appendix~\ref{app:map}, Lemmas~\ref{lem:layers} and~\ref{lem:map}
-build the graded circuit for Lemma~\ref{lem:base}. Stopping its expansion
-uses Lemma~\ref{lem:scans} with the encoder of Lemma~\ref{lem:packets}.
+Lemmas~\ref{lem:layers} and~\ref{lem:map} build the graded
+circuit for Lemma~\ref{lem:base}.
 Both integer constructions give Theorem~\ref{th:integral}, hence the
 Word RAM bounds in Theorem~\ref{th:ram} and
 Propositions~\ref{prop:ram-gap} and~\ref{prop:ram-ring}.\par}

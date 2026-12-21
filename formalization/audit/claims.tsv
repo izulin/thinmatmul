@@ -1,4 +1,4 @@
-th:fixed	fixed_width	Proved over every field. Independent three-run proof in BudgetTransfer.three_run_fixed
+th:fixed	fixed_width	Proved over every field. Independent three-run proof in BudgetTransfer.three_run_fixed. Border.fixed_rank and Border.Ranked.area give matching ordinary and border rank bounds for fixed exponents below 1/2
 cor:above	Aspect.above	One constant for 1/2 ≤ β ≤ B for every B ≥ 1/2. Includes the ceiling, the floor and shorter widths
 th:border-half	Border.Grow.border_threshold	Leading constant 2 with error O(x^(-1/2) log₂(2+x)^3), uniformly over fields and compact aspect intervals with all three ceilings. Border.Grow.border_square, border_floor_bound and error_tendsto give the square specialization, rounded widths and limit
 th:border	Border.all_shapes	All positive integer sides in sorted order over every field, with an absolute error constant. Border.square_bound specializes to the square

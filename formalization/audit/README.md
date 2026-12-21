@@ -87,6 +87,13 @@ search, the integer decoder and the tape costs.
 
 ## Checking border rank
 
+For fixed $0\le\beta<1/2$, [Border.fixed_rank](../lean-real/SeedAlmost.lean)
+chooses a common term count for all fields for each sufficiently large
+$N$. It bounds that count by $(1+\nu)N^2$ for any $\nu>0$.
+The audit checks that the proof uses the universal circuit, the
+degree-zero formula and the lower bound `Ranked.area` for arbitrary
+polynomial formulas.
+
 For [Theorem 1.3](../section-three/SectionThreeThreshold.lean), compare
 `Border.Grow.narrow_border_threshold` with `narrow_border_square` and the
 [rounded-down specialization](../lean-real/Paper.lean). The first

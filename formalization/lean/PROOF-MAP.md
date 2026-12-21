@@ -10,12 +10,23 @@ The finite Lean bounds often use $\log_2(2+s)$ for the same purpose.
 
 ## The two regimes in the paper
 
-[Section 3](../../main.pdf#page=6) deduces Theorem 1.1 from Lemmas 2.2
-and 3.2. On [page 7](../../main.pdf#page=7) a fixed tensor power and a
-work register give a short list, then a growing power and the shared
-scans in [Appendix A](../../main.pdf#page=12) give linear work.
-Lean uses other proofs of Lemma 3.2. Lemma 3.1 follows from Theorem 1.1
-by letting the gap decrease slowly, as in [Border.border_seed](../lean-real/SeedAlmost.lean).
+**Below 1/2.** On [page 7](../../main.pdf#page=7), Lemma 3.2 applies a
+work register in a fixed tensor power and shared scans in a growing power.
+The [scans of Lemma A.1](../../main.pdf#page=12) also build the
+[panels of Lemma 2.2](../../main.pdf#page=5) and the integer list of D.3.
+[Theorem 1.1](../../main.pdf#page=6) combines the short list of 3.2 with
+the panels. Lemma D.4 uses the same panels with the integer list.
+Lean uses alternative constructions of the short list.
+
+For fixed $0\le\beta<1/2$, [Border.fixed_rank](../lean-real/SeedAlmost.lean)
+gives both rank and border rank $(1+o(1))N^2$. The upper bound uses
+[Cascade.universal_thin](../lean-real/GapUniversal.lean) and
+[ExactTerms.ranked](../lean-real/SeedDiagonal.lean). For the lower bound,
+[Ranked.area](../lean-real/SeedAlmost.lean) fixes one output column.
+The resulting matrix factors through the terms of the polynomial formula
+and has full rank because its leading coefficient is the identity.
+[Border.border_seed](../lean-real/SeedAlmost.lean) deduces Lemma 3.1
+from the fixed-width result by choosing the gap to meet the width tolerance.
 
 * **Theorem 1.3.** The proof uses the [gains on one root](../../main.pdf#page=20)
   and the [area estimate (12)](../../main.pdf#page=21). The paper
@@ -54,9 +65,7 @@ Run `./section-three/verify.sh` from the formalization directory to check it.
 The [guide to these proofs](../section-three/README.md) lists the
 finite parameter choices and where they differ from the paper.
 
-The original [Border.border_seed](../lean-real/SeedAlmost.lean) derives
-a seed from an independent arithmetic proof. The polynomial proof
-above starts from narrow panels. [OneGrid.finite_list](../lean-real/OneGridFinal.lean)
+[OneGrid.finite_list](../lean-real/OneGridFinal.lean)
 also supplies the list by placing the integral construction on one square.
 
 **At and above 1/2.** [Corollary 1.2](../lean-real/ColumnRange.lean) specializes Theorem G.1 to
@@ -126,7 +135,7 @@ relies on the external results cited in [Appendix C](../../main.pdf#page=25).
 ## Border rank and the separate transition note
 
 Theorems 1.3 and 1.4 count terms before extracting a coefficient.
-[Page 9](../../main.pdf#page=9) relates the number of terms to the
+[Page 8](../../main.pdf#page=8) relates the number of terms to the
 fraction of the first input area retained by the width test.
 For Lemma C.1, [Border.Series.interval](../lean-real/BorderSchedule.lean)
 handles the integer intervals and [Border.March.pass](../lean-real/BorderPass.lean)
