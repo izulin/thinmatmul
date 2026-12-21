@@ -5,7 +5,7 @@ th:border	Border.all_shapes	All positive integer sides in sorted order over ever
 prop:two	two_columns	Two-column identity and finite costs
 lem:panel-seed	Panel.narrow_panels	Finite work and product estimates
 lem:border-seed	Border.border_seed	Two arbitrary tolerances, degree zero, uniform over fields. Uses the independent arithmetic upper bound
-lem:finite-list	OneGrid.finite_list	Joint work and padding on one square grid via the independent products in D.3, an alternative to the polynomial scans of Section 3
+lem:finite-list	OneGrid.finite_list	Joint work and padding on one square grid via the independent products in D.3, an alternative to the work register in Section 3
 th:ram	WordRAM.charged_times	WordRAM.both_charged covers both square orientations. Aspect.Mesh.Field.generated covers general shapes, setup and queries under the stated tariffs. WordRAM.Input.optimal gives the matching lower bound on reading packed input. WordRAM.Fixed.clock gives the exact fixed-point products. WordRAM.ResidueLayout.d_one includes packing and unpacking in the coefficient layout
 prop:ram-gap	WordRAM.Uniform.field	WordRAM.Uniform.signed and WordRAM.Uniform.ring give the other two bounds. The starting size, word length factors, powers and exponential rate are fixed before the gap. The comparison of integer cutoffs is charged
 th:integral	Cascade.universal_thin	One signed circuit for every biadditive product. WordRAM.issued_thin generates and rereads the thin circuit with both bounds, including the cost of the final reorientation. Aspect.Mesh.correct and Aspect.Mesh.clock give the integer generator and the polynomial cost bound for general shapes under the documented charges

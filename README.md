@@ -28,9 +28,9 @@ We now have four matrix-vector products, but only two distinct matrices.
 The proof uses this tradeoff on blocks of $X$. It groups vectors that
 use the same block into a narrow matrix called a *panel*.
 [Lemma 2.2](main.pdf#page=5) lets us process a whole panel at the
-asymptotic cost of one vector. [Section 3](main.pdf#page=6) shows how to
-keep the number of distinct blocks small enough for the total work to
-stay quadratic.
+asymptotic cost of one vector. [Section 3](main.pdf#page=6) starts
+with a rank bound for $\sqrt b$ columns. A fixed tensor power gives a
+short list of blocks. A second power makes the list cheap to evaluate.
 
 ## What changes at the threshold?
 
@@ -39,8 +39,8 @@ a **border rank bound of $(2+o(1))N^2$**. Border rank counts terms in a
 polynomial formula before extracting the coefficient that gives the
 matrix product. That extraction can increase the work, so the border
 rank bound alone does not give a quadratic-time algorithm.
-[Section 4](main.pdf#page=8) explains the factor of two and why the
-quadratic algorithm starts with a slightly narrower product.
+[Section 4](main.pdf#page=8) shows how the factor of two arises and
+how much width suffices to bring it back down to $1+o(1)$.
 
 ## Results and Lean statements
 
@@ -67,11 +67,12 @@ up to a constant factor for reading the packed input.
 To typeset the paper, run `tectonic main.tex` or `latexmk -pdf main.tex`
 in the repository root. The bibliography is included in the source.
 
-The [Lean formalization](formalization/README.md) includes two proofs
-of Theorem 1.1. One uses a [two-block split](formalization/lean-real/Theorem11.lean).
-The other uses the [integer construction](formalization/lean-real/LinearConstruction.lean)
-of [Appendix F](main.pdf#page=33). The [theorem guide](formalization/lean/PROOF-MAP.md)
-compares these with the polynomial proof in Section 3.
+The [Lean formalization](formalization/README.md) proves Theorem 1.1
+with alternative constructions of the short list, including the
+[polynomial proof](formalization/section-three/README.md) and the
+[integer construction](formalization/lean-real/LinearConstruction.lean)
+of [Appendix F](main.pdf#page=33). The work-register argument on
+[page 7](main.pdf#page=7) has not been formalized.
 
 To build both Lean projects and run the [axiom and dependency checks](formalization/audit/README.md),
 install elan and use Bash 4 or later. From the repository root, run
