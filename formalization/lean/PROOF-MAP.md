@@ -10,21 +10,28 @@ The finite Lean bounds often use $\log_2(2+s)$ for the same purpose.
 
 ## The two regimes in the paper
 
-On [page 6](../../main.pdf#page=6)
-the paper states Lemmas 3.1 and 3.2, deduces Theorem 1.1 and then
-constructs the short list.
-[Appendix A](../../main.pdf#page=12) supplies the panel and scan bounds. The split in B
-feeds two constructions in C. [Section 4](../../main.pdf#page=8)
-explains why the quadratic algorithm uses the narrower formula of
-Lemma 3.1. In a tensor power of order $d$, two terms per entry would
-become $2^d$ terms per entry.
+**Below 1/2.** On [page 7](../../main.pdf#page=7), Lemma 3.2 applies a
+work register in a fixed tensor power and shared scans in a growing power.
+The [scans of Lemma A.1](../../main.pdf#page=12) also build the
+[panels of Lemma 2.2](../../main.pdf#page=5) and the integer list of D.3.
+[Theorem 1.1](../../main.pdf#page=6) combines the short list of 3.2 with
+the panels. Lemma D.4 uses the same panels with the integer list.
+Lean uses alternative constructions of the short list.
 
-* **Lemma 3.1 and Theorem 1.3.** Both use the [gains on one root](../../main.pdf#page=20)
-  and the [area estimate (12)](../../main.pdf#page=21). Lemma 3.1
-  takes a single root with equally likely targets and leaves
-  $O((\log b)^{2/3})$ bits of slack on each side. For Theorem 1.3
-  the paper [adjusts the targets between roots](../../main.pdf#page=22).
-  The [width estimate (13)](../../main.pdf#page=23), symmetry conditional
+For fixed $0\le\beta<1/2$, [Border.fixed_rank](../lean-real/SeedAlmost.lean)
+gives both rank and border rank $(1+o(1))N^2$. The upper bound uses
+[Cascade.universal_thin](../lean-real/GapUniversal.lean) and
+[ExactTerms.ranked](../lean-real/SeedDiagonal.lean). For the lower bound,
+[Ranked.area](../lean-real/SeedAlmost.lean) fixes one output column.
+The resulting matrix factors through the terms of the polynomial formula
+and has full rank because its leading coefficient is the identity.
+[Border.border_seed](../lean-real/SeedAlmost.lean) deduces Lemma 3.1
+from the fixed-width result by choosing the gap to meet the width tolerance.
+
+* **Theorem 1.3.** The proof uses the [gains on one root](../../main.pdf#page=20)
+  and the [area estimate (12)](../../main.pdf#page=21). The paper
+  [adjusts the targets between roots](../../main.pdf#page=22).
+  The [width estimate (13)](../../main.pdf#page=22), symmetry conditional
   on the cuts and the Littlewood–Offord inequality give the factor two.
 * **Theorem 1.4.** C.3 controls all three gains simultaneously.
   Only this argument uses a Poisson process.
@@ -33,18 +40,15 @@ Both constructions use the [copy count (11)](../../main.pdf#page=19).
 It treats interpolation as a step with bundle size $P_t$ and factor
 $1/P_t$. Dividing by the cumulative copy count $\mathcal I_t$ bounds
 the rounding loss by $P_t/\mathcal I_{t-1}$ per entering state.
-For Lemma 3.1 and Theorem 1.3 the group factors cancel the extra
+For Theorem 1.3 the group factors cancel the extra
 area in (12). For Theorem 1.4 the initial copies make the rounding
 loss smaller than the probability of success on all roots.
 
-**Below 1/2.** Section 3 groups vectors with the same first form
-from Lemma 3.2 into the panels of Lemma 2.2. Lemma 3.2 takes one
-tensor power of the polynomial formula from Lemma 3.1. A
-[Vandermonde perturbation](../../main.pdf#page=7) lets each word
-choose its most frequent letters as a basis. Two triangular maps
-per basis and the polynomial version of Lemma A.1 give the short
-list before coefficient extraction over the original field.
-
+**The polynomial proof in Lean.** The following table uses the
+[earlier Section 3](https://github.com/izulin/thinmatmul/blob/e922bf6c181bb0025560e58036aafc817cf1a327/main.pdf#page=6).
+There Lemma 3.1 builds a polynomial formula from a single root with
+equally likely targets. A Vandermonde perturbation, two triangular maps
+and polynomial scans give Lemma 3.2 before coefficient extraction.
 The [polynomial proof](../section-three/README.md) follows this argument.
 The final [dependency audit](../section-three/SectionThree.lean) checks the
 proof terms down to the narrow panels, scans and register networks.
@@ -61,9 +65,7 @@ Run `./section-three/verify.sh` from the formalization directory to check it.
 The [guide to these proofs](../section-three/README.md) lists the
 finite parameter choices and where they differ from the paper.
 
-The original [Border.border_seed](../lean-real/SeedAlmost.lean) derives
-a seed from an independent arithmetic proof. The polynomial proof
-above starts from narrow panels. [OneGrid.finite_list](../lean-real/OneGridFinal.lean)
+[OneGrid.finite_list](../lean-real/OneGridFinal.lean)
 also supplies the list by placing the integral construction on one square.
 
 **At and above 1/2.** [Corollary 1.2](../lean-real/ColumnRange.lean) specializes Theorem G.1 to
@@ -133,7 +135,7 @@ relies on the external results cited in [Appendix C](../../main.pdf#page=25).
 ## Border rank and the separate transition note
 
 Theorems 1.3 and 1.4 count terms before extracting a coefficient.
-[Page 9](../../main.pdf#page=9) relates the number of terms to the
+[Page 8](../../main.pdf#page=8) relates the number of terms to the
 fraction of the first input area retained by the width test.
 For Lemma C.1, [Border.Series.interval](../lean-real/BorderSchedule.lean)
 handles the integer intervals and [Border.March.pass](../lean-real/BorderPass.lean)
@@ -229,7 +231,7 @@ For the threshold, the proof of the bound at $x=y$ proceeds as follows.
 
 **Width estimates in Lean.** For square sides the second estimate
 at $a=1$ gives the sharper width bound [following (13)](../../main.pdf#page=23).
-Lemma 3.1 only needs the single root on [page 21](../../main.pdf#page=21).
+The polynomial proof uses [a single root](../section-three/SectionThreeSeed.lean).
 The third estimate at $u=0$ gives Theorem 1.3. The additional width bounds
 below use the same finite occupation law and are uniform over fields
 and over the indicated aspect interval.
@@ -264,7 +266,7 @@ and over the indicated aspect interval.
   Theorem 1.3. [Grow.of_sharp](../lean-real/GrowSharp.lean) handles
   bounded $N$ by direct multiplication.
 
-The first two statements concern term counts. [Lemma 3.1](../section-three/SectionThreeUniform.lean)
+The first two statements concern term counts. The [polynomial seed](../section-three/SectionThreeUniform.lean)
 uses the explicit width and term count from [paper_seed](../section-three/SectionThreeSeed.lean).
 [uniform_seed_degree](../section-three/SectionThreeDegree.lean) clears
 rational denominators and treats the finitely many exceptional characteristics
@@ -1017,7 +1019,7 @@ The following intermediate results explain how the proofs fit together.
   within each current class. [Budget.physical_read](ThinMatmul/WindowResetResult.lean)
   then reads the composed sums over histories on arbitrary supported
   tensor inputs. No independence of the input values is assumed.
-* **Section 3 and [Appendix F](../../main.pdf#page=33), constructing the table.** [Unpadded.tensor_prefix](ThinMatmul/UnpaddedPrefix.lean)
+* **[Appendix F](../../main.pdf#page=33), constructing the table.** [Unpadded.tensor_prefix](ThinMatmul/UnpaddedPrefix.lean)
   compiles a sparse prefix with zero registers outside the input
   ports. [same_table](ThinMatmul/UnpaddedTable.lean) proves equality
   with the padded table. If the one-factor ratio is at most D and

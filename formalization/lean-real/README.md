@@ -62,6 +62,8 @@ import ProofAudit
 #check ThinMatmul.Border.Grow.deficit_width
 #check ThinMatmul.Border.Grow.power_deficit
 #check ThinMatmul.Border.Grow.extra_width
+#check ThinMatmul.Border.Ranked.area
+#check ThinMatmul.Border.fixed_rank
 #check ThinMatmul.Border.Grow.border_threshold
 #check ThinMatmul.Border.Grow.border_square
 #check ThinMatmul.Border.Grow.border_floor_bound
@@ -159,6 +161,11 @@ sizes at fixed gap. The clock absorbs any fixed decoding cost.
 from its dimensions. [MeshResult](MeshResult.lean) charges its
 construction and all tape queries. See the [scope of the time
 bounds](../lean/PROOF-MAP.md#scope-of-the-time-bounds).
+
+For fixed $0\le\beta<1/2$, [Border.fixed_rank](SeedAlmost.lean) gives
+rank and border rank $(1+o(1))N^2$ at width $\lfloor N^\beta\rfloor$.
+The lower bound [Ranked.area](SeedAlmost.lean) applies to any positive
+width, regardless of the degrees in the polynomial formula.
 
 [GrowResult](GrowResult.lean) gives Theorem 1.3 over every field with
 all three dimensions rounded up. For $x=\log_2 N$ the bound is

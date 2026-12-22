@@ -65,8 +65,9 @@ For fixed $\beta<1/2$ the finite-field
 algorithm runs in asymptotically optimal time, linear in the number
 of packed input words.
 
-Over every field, the border rank is at most $(2+o(1))N^2$ for
-$0\le\beta\le1/2$ and at most
+Over every field, the border rank is $(1+o(1))N^2$ for each fixed
+$0\le\beta<1/2$. It is at most $(2+o(1))N^2$ at $\beta=1/2$
+and at most
 $N^{\omega(1,1,\beta)}2^{O((\log\log N)^2)}$ for $\beta>1/2$.
 \end{abstract}
 
@@ -168,16 +169,15 @@ close to the number of input blocks and $R/v$ smaller by a power
 of $N$. Each panel uses $(1+o(1))$ bilinear products per block entry.
 
 \paragraph{Where the short list comes from.}
-Start with a polynomial formula for a matrix of side $b$. Its
-first nonzero coefficient gives $b^{1/2-o(1)}$ columns using
-$(1+o(1))b^2$ terms. Fix $b$ and take a tensor power. We expand
-most first forms into short sums of entries and a few reusable
-intermediate forms. We compute their coefficients by sharing
-scans across the entries of each block.
+Start with any exact formula for $\sqrt b$ columns using $b^{2+o(1)}$
+products. In a fixed tensor power we express each first form as a
+short sum of entries and a few auxiliary forms. In a second power
+we expand the auxiliary forms unless too many occur in the same
+term. We evaluate the few remaining forms by shared scans.
 
 \paragraph{At and above the threshold.}
 Below the threshold the gap $1/2-\beta$ leaves room for panels.
-For every fixed $\beta\ge1/2$ we use the same polynomial split to grow
+For every fixed $\beta\ge1/2$ we split polynomial products to grow
 all three dimensions together. We choose how often to split each
 leg so the row, contraction and column indices gain bits in the
 ratio $1:1:\beta$. In Appendix~\ref{app:curved} we derive the
@@ -233,9 +233,8 @@ $\underline R_F(\mm NNN)\le N^{9/4}2^{O((\log\log N)^2)}$.
 \paragraph{Guide to the proofs.}
 Section~\ref*{sec:scalar} proves Theorem~\ref{th:fixed} by grouping
 vectors into the panels of Lemma~\ref{lem:panel-seed}.
-It uses Appendices~\ref{app:packets}, \ref{app:splitting}
-and~\ref{app:border} through Lemma~\ref{lem:border-seed}.
-Section~\ref*{sec:border-rank} explains how the same construction gives
+Only Appendix~\ref{app:packets} is needed for this proof.
+Section~\ref*{sec:border-rank} explains how splitting polynomial products gives
 Theorems~\ref{th:border-half} and~\ref{th:border}. \hyperref[sec:proof-map]{The proof map on page~\pageref*{sec:proof-map}}
 also shows how the integer constructions give the quantitative
 bounds and the extensions in Section~\ref*{sec:extensions}.
@@ -309,10 +308,6 @@ work. The linear maps use only sums and differences.
 \clearpage
 \section{Quadratic work below the threshold}\label{sec:scalar}
 
-We prove Theorem~\ref{th:fixed} by grouping vectors that use the
-same matrix block. Lemma~\ref{lem:panel-seed} bounds the cost of
-a panel. Lemma~\ref{lem:finite-list} bounds how many we need.
-
 In a formula for $\mm{b_1}{b_2}k$, replace each $X_{ij}$ by a
 $u_1\times u_2$ block and each $Y_{jh}$ by a vector of length $u_2$.
 Each term now applies a block $f_r(X)$ to a vector $h_r(Y)$,
@@ -342,25 +337,26 @@ panels contribute $O(b_1b_2u^{-\theta/2})$ panel areas. Thus
 Each panel costs $O(u_1u_2)$ work. The vector maps cost at most
 $b_1b_2u^{\theta/2}\max_i u_i=O(b_1b_2u_1u_2)$ operations.
 
-\subsection*{A short list of first forms}
+\paragraph{How many terms?}
+Theorem~\ref{th:fixed} implies a sharp rank bound near the threshold.
 
-By~\eqnumref{eq:relative} we can afford extra terms if $g$ stays close to
-$b_1b_2$. For the next lemma we can give up a little width.
-This lets us use a single polynomial product in Appendix~\ref{app:border}.
-
-\begin{restatable}[Almost one term per entry]{lemma}{borderseed}\label{lem:border-seed}
+\begin{lemma}[Almost one term per entry]\label{lem:border-seed}
 For every sufficiently large integer $b$ there is an integer
-$k=b^{1/2-o(1)}$ such that over every field
-$\mm bbk$ has a polynomial formula with at most $(1+o(1))b^2$
-terms. The errors are uniform over the fields, and the degrees
-are bounded in terms of $b$ alone.
-\end{restatable}
+$k=b^{1/2-o(1)}$ such that $\mm bbk$ has rank at most
+$(1+o(1))b^2$ over every field, with uniform errors.
+\end{lemma}
+\begin{proof}
+Choose $b_j\uparrow\infty$ so the bilinear circuit of
+Theorem~\ref{th:fixed} at $\beta=1/2-1/j$, $j\ge3$, uses at most
+$(1+1/j)b^2$ products for $b\ge b_j$. Take
+$k=\lfloor b^{1/2-1/j}\rfloor$ for the largest $j$ with $b_j\le b$.
+\end{proof}
 
-In a tensor power we trade extra terms for a short list of first
-forms. We first show how the resulting bound gives
-Theorem~\ref{th:fixed}.
+To prove Theorem~\ref{th:fixed} we need this leading constant only
+for $g$ in~\eqnumref{eq:relative}. We will prove the next lemma
+starting with $b^{2+o(1)}$ terms at $\sqrt b$ columns.
 
-\begin{lemma}[Short list from border rank]\label{lem:finite-list}
+\begin{lemma}[Short list of first forms]\label{lem:finite-list}
 Fix $0<\eta<1/2$. For every sufficiently large $L$ and every field
 there is a bilinear formula for $\mm BBK$ with
 $L^{1/2-\eta}\le K\le B\le L$. Put $M=B^2$. The first forms come
@@ -390,148 +386,111 @@ $O_\delta(B^2u^2)=O_\delta(N^2)$ operations, and the panels and
 vector maps cost $O(N^2)$ as above. For bounded $N$ multiply directly.
 \end{proof}
 
-\subsection*{Building the short list by partial expansion}
+\subsection*{Building the short list in two powers}
 
-Trace a first form backwards, moving coefficients to the vectors
-as in $(A+cB)y=Ay+B(cy)$. We want to stop at a few intermediate
-forms that we can reuse across many terms.
+A fixed power makes each first form a short sum from a common
+list. A growing power lets us evaluate the list in linear work.
 
-For example, index $2^d$ entries by binary words. Process the bits
-from left to right, applying the shear $(a,b)\mapsto(a+b,b)$
-to every pair differing only in the current bit, with $a$ at bit
-zero. Tracing a form backwards, we can keep the word or change
-a zero to a one. Each change raises the Hamming weight, which we
-call the \emph{grade}. On four bits the last shear gives
+\paragraph{A work register.}
+We use \cite[Lemma~3.1]{uznanski-2026-min-max}, based on
+\cite[Lemma~8.2]{openai-2026-exact-matrix-exponents}.
+For every $\epsilon>0$ there are an integer $k$ and $0<\Delta<1$
+such that for all large $t$, setting $T=2^{kt}$, every square
+matrix $A$ of side $2^t$ over a field or the integers satisfies
 \[
- f_{1100}=(x_{1100}+x_{1110})+
-          \underbrace{(x_{1101}+x_{1111})}_{s_{1101}} .
+       A^{\otimes k}=S\begin{pmatrix} I_T\\ E\end{pmatrix},
+       \qquad
+       E\text{ has at most }T^{1-\Delta}\text{ rows},
+       \qquad
+       S\text{ has at most }T^\epsilon\text{ nonzeros per row}.
 \]
-If we stop at grade three, we keep the intermediate form $s_{1101}$
-and use it wherever a path reaches $1101$ just before the last shear.
-
-Save forms whose weights are far from $d/2$. Paths reaching these
-few forms give a low-rank map. All other paths stay in a narrow
-band, so few digits change and the rows are sparse. Kivva~\cite[Thm.~24]{kivva-2021-kronecker-rigidity}
-gives such a decomposition for Kronecker products of bounded-size
-square matrices over a field. We also need to evaluate the saved
-forms in linear work.
-
-In a tensor power each term index is a word. We will make any
-$b^2$ letters a basis of the first forms and choose the most
-frequent letters in each word. This leaves few positions to expand
-before we can use the stopping rule.
+The lemma in \cite{uznanski-2026-min-max} is stated modulo a prime
+power. Its proof uses only ring operations. Index the array by $k$
+registers of $t$ bits. Apply $A$ to the first register, swap each
+other register into the first in turn and apply $A$ there, then
+undo the cyclic permutation by reindexing. Each bit swap uses only
+sums, differences and signs. The rows of $E$ give the values saved
+at exceptional addresses. Expanding an output back to the first
+saved value on each path or to the input gives its row of $S$.
+The counts of addresses are independent of the coefficients.
 
 \begin{proof}[Proof of Lemma~\ref{lem:finite-list}]
-Put $\epsilon=\eta/16$. Choose $b$ large in terms of $\eta$ in
-Lemma~\ref{lem:border-seed} so that, for $m=b^2$,
+Put $a=\eta/4$ and take $k,\Delta$ above for $\epsilon=a/4$.
+Choose $0<\nu<\min(\Delta,a/4)$. For all large squares $b$,
+Zhou and Wang~\cite[Thm.~1.1]{zhou-wang-2026-rectangular-rings}
+give an integer bilinear formula for $\mm bb{\sqrt b}$ with
+$R\le b^{2+\nu/2}$ terms, by permuting the legs and absorbing the
+constant with exponent slack.
+
+\paragraph{The fixed power.}
+Pad the $R\times b^2$ matrix of first forms with zeros to side
+$2^t$ for $t=\lceil\log R\rceil$. Set the added inputs to zero.
+Put $D=b^k$. Since $R\ge b^2$, for large $b$ we have
+$D^2\le T=2^{kt}\le (2R)^k\le D^{2+\nu}$.
+Use the factorization above on the $k$th power. For each nonzero
+$S_{ij}$ in a retained row $i$, pair the $j$th form in the list of
+entries and rows of $E$ with the $i$th right form scaled by
+$S_{ij}$. Keep the $i$th output matrix. This gives
+$\mm DD{\sqrt D}$ with at most
 \[
- b^{1/2-\epsilon}\le k\le b,\qquad m\le R\le(1+\epsilon)m,
- \qquad b^\epsilon\ge8 .
+ R^k T^\epsilon\le T^{1+\epsilon}\le D^{2+a}
+ \quad\text{terms and}\quad
+ T^{1-\Delta}\le D^{2-\Delta}\quad\text{extra first forms}.
 \]
-Pad with zero terms if needed. Choose $d$ maximal with $B=b^d\le L$.
-In the $d$th tensor power each index is a word of length $d$, so
-$\mm bbk^{\otimes d}=\mm BBK$ with $K=k^d$ and $M=m^d$.
-Since $B>L/b$, we have $K\ge L^{1/2-\eta}$ for large $L$.
-We work with polynomials until the last step.
+Fix $b$ large enough that also $D^\Delta\ge 2^{4/a}$.
+All choices so far are independent of $L$ and the field.
 
-\paragraph{A basis for each word.}
-Let $A$ be the $R\times m$ matrix of first forms. Choose $D$ one
-larger than the maximum of $\deg A$ and the desired degree $h$.
-Replace $A_{ij}$ by $A_{ij}+u^D(u^i)^{j-1}$, leaving the formula
-unchanged through degree $h$. Any $m$ rows now form a basis over
-$F(u)$. In the determinant the unique highest-degree product pairs
-the largest row index with the largest Vandermonde exponent, the
-next largest with the next largest, and so on. Using any old entry
-strictly lowers the degree.
+\paragraph{The growing power.}
+Choose $d$ maximal with $B=D^d\le L$. For large $L$ the $d$th
+power supplies $K=\sqrt B\ge L^{1/2-\eta}$ columns since $B>L/D$.
+A first form is a word of $d$ letters from the $D^2$ entries and
+the extra forms. Mark the extra letters. With fewer than $ad$ marks,
+expand every marked letter into entries, moving coefficients to the
+right. This gives at most $D^{2ad}=B^{2a}$ terms per original term.
 
-For each word choose the set $S$ of its $m$ most frequent letters,
-breaking ties by index. Their average frequency is at least $d/R$,
-so at most $(1-m/R)d\le\epsilon d$ positions lie outside $S$.
-Express the rows in this basis and factor the basis
-matrix by Gaussian elimination with row pivoting. Clearing denominators
-gives, for the perturbed $A$,
-\[
-                   QA=C_S T_{2,S} T_{1,S}
-                   \qquad\text{over }F[u].
-\]
-Here $T_{1,S},T_{2,S}$ are upper and lower triangular of order $m$,
-and each row of $C_S$ indexed by $S$ has just one nonzero entry.
-There are only $\binom Rm=O_\eta(1)$ bases, so we can take one
-common multiplier $Q=u^a+O(u^{a+1})$ for all of them. All degrees
-are bounded in terms of $b$ alone. Whatever its choice of $S$,
-each word represents its row of $(QA)^{\otimes d}$.
+Keep the words with at least $ad$ marks. Apply Lemma~\ref{lem:scans}
+with $m=D^2$ to the fixed matrix listing the entries and extra
+forms. Its cost depends only on $\eta$. Give entries score $-2\ln2$ and extra forms score $(4/a-2)\ln2$. The
+sum of exponential weights is at most
+$D^2/4+D^{2-\Delta}2^{4/a}/4\le D^2/2$.
+Each kept word scores at least $2d\ln2$, so there are at most
+$B^2 8^{-d}$ such words. Their evaluation costs $O_\eta(B^2)$
+per array on at least $\log L\ge d$ arrays. Since
+$d=\Theta_\eta(\log L)$ this gives the required power saving.
 
-\paragraph{Which forms to save.}
-For each $S$ apply $T_{1,S}$, then $T_{2,S}$, each to all $d$
-digits in turn. In each map divide the digits into consecutive
-groups of at most $\lfloor\epsilon d\rfloor$ digits, filling all
-but the last. At the start and after each group, save words whose
-sum of digit indices differs from $d\mu$ by at least $\epsilon d$,
-where the indices are $1,\ldots,m$ and $\mu=(m+1)/2$.
-
-Each row at a boundary is a tensor product of $d$ polynomial rows.
-To compute all its coefficient forms on the original entries, use
-Lemma~\ref{lem:scans}. For either sign give letter $i$ score
-$t(\pm(i-\mu)-\epsilon/2)$. The sum of the exponentials is
-strictly below $m$ for small fixed $t>0$, since at zero it is
-$m$ with negative derivative. The cutoff is $t\epsilon d/2$.
-There are $O_\eta(1)$ tests across all bases. Thus we save
-$M e^{-\Omega_\eta(d)}$ rows at most. Even counting their
-$O_\eta(d)$ coefficients separately gives at most $ML^{-c_\eta}$
-extra forms for some $c_\eta>0$. The scans cost $O_\eta(M)$ per
-array since $\log L\ge d$.
-
-\paragraph{Expanding a word.}
-Trace each word backwards through its chosen $C_S$. Only positions
-outside $S$ can branch, giving at most $m^{\epsilon d}$ summands.
-Continue to an entry or a saved row.
-In a triangular map all digit changes have the same direction.
-At every unsaved group boundary the sum of indices lies within
-$\epsilon d$ of $d\mu$. It thus changes by at most $2\epsilon d$
-between the first and last such boundaries. Each changed digit accounts for at least one.
-The last group before stopping adds at most $\epsilon d$ changes.
-In each of the two maps a path is specified by the changed
-positions and their new indices. This gives at most
-$2^d m^{3\epsilon d}$ choices per map. Over all starting words
-the number of summands is at most
-\[
-       R^d m^{\epsilon d}(2^d m^{3\epsilon d})^2
-       \le M 8^d m^{7\epsilon d}\le M B^{15\epsilon}.
-\]
-
-\paragraph{Taking the coefficient.}
-The first nonzero coefficient of the tensor power is
-$\mm BBK$ at degree $(a+h)d$. Move each path multiplier to
-the vector input. All degrees are $O_\eta(d)$, so summing over triples of
-degrees adding to $(a+h)d$ costs $\poly_\eta(d)$ terms per
-summand. Each first form is now an entry or one saved coefficient.
-Apply the right input and output maps one digit at a time, copying
-and summing at the expanded terms. Their unexpanded arrays have
-at most $R^d$ positions since $bk\le m\le R$. Thus both the term
-count and the vector work are at most
-$M B^{15\epsilon}\poly_\eta(d)\le ML^\eta$ for large $L$.
+The term count is at most $B^{2+a}B^{2a}=B^{2+3a}$. Evaluate
+the fixed right and output maps one digit at a time. Each step
+costs $O_\eta(B^{2+a})$ since all $d$ dimensions are at most
+$D^{2+a}$. Scaling the right forms and adding the expanded products
+back together costs $O(B^{2+3a})$. Thus the vector work is at most
+$B^2 L^\eta$ for large $L$.
 \end{proof}
 
-\paragraph{Quantitative bounds.}
-Fixing the polynomial formula before $N$ lets us tolerate a large
-degree. As $\delta$ shrinks we instead build the short list over
-the integers. Both constructions aim for log gains on the row, contraction
-and column indices in the ratio $2:2:1$ for a square first input (Lemmas~\ref{lem:border-tail}
-and~\ref{lem:harmonic}). The integer construction tests agreement
-using digits in place of the powers of $u$ in Section~\ref*{sec:border-rank}.
+\paragraph{What the exponent supplies.}
+Over a fixed field suppose arbitrarily large $b$ admit $b^{2+o(1)}$
+terms for $b^{\gamma+o(1)}$ columns, $0<\gamma\le1$.
+For $0\le\beta<\gamma$ choose $0<\tau<1$ and
+$\eta=\theta\tau/4$ with $(1-\tau)(\gamma-\eta)>\beta$.
+Fix $b$ with at least $b^{\gamma-\eta/2}$ columns and the same
+rank slack as above. The growing power then gives
+$K\ge B^{\gamma-\eta/2}\ge L^{\gamma-\eta}$ for large $L$.
+Taking $L=N^{1-\tau}$ gives both bounds of Theorem~\ref{th:fixed}.
 
-Appendix~\ref{app:sharp} deduces Theorems~\ref{th:scalar}
-and~\ref{th:rank} from this list (Lemma~\ref{lem:base}).
-Appendix~\ref{app:formula} packs the independent products and
-Appendix~\ref{app:map} extends the stopping rule to many grades.
+\paragraph{Dependence on the gap.}
+The fixed formula above can be very large. To control the constants
+as $\delta$ shrinks, Appendix~\ref{app:sharp} instead uses the
+integral short list of Lemma~\ref{lem:base}. Appendices~\ref{app:formula}
+and~\ref{app:map} construct it by packing independent products and
+stopping the expansion at selected intermediate forms.
 
 \section{Border rank below and at the threshold}\label{sec:border-rank}
 
-For a square first input $X$, one polynomial product suffices for
-Lemma~\ref{lem:border-seed}. To reach the threshold in
-Theorem~\ref{th:border-half} we use several, adjusting the two sides
-after each product.
-Why does asking for the full $\sqrt N$ columns double our bound?
+How much width do we lose by asking for almost one term per entry?
+Lemma~\ref{lem:border-seed} leaves the rate unspecified.
+Write $x=\log N$ and $\ell=\log x$. Appendix~\ref{app:border}
+gives a polynomial formula with $(1+O(1/x))N^2$ terms at log
+width $x/2-C\sqrt{x\ell}$. At the full $x/2$ the same construction
+gives $(2+o(1))N^2$ terms. Where does the factor two come from?
 
 \paragraph{Trading copies for dimensions.}
 Start with many independent copies of the narrow panel of
@@ -558,17 +517,8 @@ The panels cost close to one term per entry, so for $\alpha\ge1/3$
              \underline R_F(\mm NNk)\le (1+o(1))N^2/\alpha .
 \]
 
-\paragraph{Why give up columns?}
-In Theorem~\ref{th:fixed} the $d$th tensor power of an $R$-term formula
-of side $b$ has $(R/b^2)^d$ terms per entry. A factor two would
-become $2^d$. With one polynomial product we leave enough room on
-both sides for their random fluctuations. This costs $O((\log b)^{2/3})$
-bits of log width and gives $\alpha=1-o(1)$. Now the $b^2$ most
-frequent letters cover all but $o(d)$ positions in every word
-as $b$ grows.
-
 \paragraph{Why two?}
-Put $x=\log N$ and $\ell=\log x$. The polynomial output moves
+The polynomial output moves
 among $X,Y,Z$. Measure time by the combined gains in bits on the
 two sides of $X$. Of the $2x-O(\ell^3)$ units of time let $T_*$
 be the time spent off $X$. By~\eqnumref{eq:border-step},
@@ -694,9 +644,11 @@ of the coordinate generators in these coordinates.
 \addcontentsline{toc}{section}{Lean formalization}
 
 We have formalized the arithmetic bounds (Theorem~\ref{th:fixed} and
-Corollary~\ref{cor:above}) and the border rank bounds
-(Theorems~\ref{th:border-half} and~\ref{th:border}) in Lean~4.
-The Lean sources, a
+Corollary~\ref{cor:above}), the matching rank and border rank
+bounds for fixed $0\le\beta<1/2$, and the border rank bounds of
+Theorems~\ref{th:border-half} and~\ref{th:border} in Lean~4.
+For Theorem~\ref{th:fixed} the Lean proofs use alternative
+constructions of the short list. The Lean sources, a
 \href{https://github.com/izulin/thinmatmul/blob/main/formalization/lean/PROOF-MAP.md}{guide to the proofs}
 and \href{https://github.com/izulin/thinmatmul/tree/main/formalization}{instructions for checking them}
 are available at \url{https://github.com/izulin/thinmatmul}.
@@ -759,6 +711,8 @@ OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Matrix-Multipli
 matrix multiplication exponent}. October 2026.
 \bibitem[Pan80]{pan-1980-fast-matrix-operations}
 V.~Pan. \href{https://doi.org/10.1137/0209027}{New fast algorithms for matrix operations}. \emph{SIAM J. Comput.} 9 (1980), 321--342.
+\bibitem[OAI26c]{openai-2026-exact-matrix-exponents}
+OpenAI. \href{https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}{The matrix multiplication exponent is nine fourths}. November 2026.
 \bibitem[Pas26]{pass-2026-polynomial-packings}
 R.~Pass. \href{https://arxiv.org/pdf/2610.28627v2}{Matrix multiplication from
 polynomial packings: a constructive proof of $\omega\le9/4$}.
@@ -771,9 +725,12 @@ A.~Shpilka. \href{https://eccc.weizmann.ac.il/report/2026/281/}{Exposition of Op
 D.~A.~Spielman. \href{https://www.cs.yale.edu/homes/spielman/PAPERS/linearTimeIT.pdf}{Linear-time
 encodable and decodable error-correcting codes}.
 \emph{IEEE Trans. Inform. Theory} 42 (1996), 1723--1731.
-\bibitem[Uzn26]{uznanski-2026-rectangular-polynomial-products}
+\bibitem[Uzn26a]{uznanski-2026-rectangular-polynomial-products}
 P.~Uzna\'nski. \href{https://arxiv.org/html/2610.10494v2}{Rectangular matrix
 multiplication from polynomial products}. arXiv:2610.10494v2, 2026.
+\bibitem[Uzn26b]{uznanski-2026-min-max}
+P.~Uzna\'nski. \href{https://arxiv.org/pdf/2612.21213v1}{Faster min--max
+matrix multiplication}. arXiv:2612.21213v1, 2026.
 \bibitem[VW26]{vassilevska-williams-2026-sharp-rectangular}
 V.~Vassilevska Williams. \href{https://people.csail.mit.edu/virgi/rectangularmultopt.pdf}{The
 exponents for rectangular matrix multiplication are also tight}. 2026.
@@ -797,6 +754,7 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
   x=88pt,y=-49pt,>=stealth,
   box/.style={draw=black!45,rounded corners=2pt,align=center,
               font=\small,inner sep=2pt,minimum width=78pt,minimum height=34pt},
+  compact/.style={box,minimum width=68pt},
   result/.style={box,minimum height=41pt,draw=blue!30!black,fill=blue!4},
   input/.style={align=center,font=\small,inner sep=3pt,fill=white},
   wide/.style={minimum width=166pt},
@@ -807,16 +765,20 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
    {\textbf{Balancing the gains}\\Lemmas~\ref{lem:balance} and~\ref{lem:harmonic}};
 \node[box,wide] (copies) at (.5,1)
    {\textbf{Counting copies}\\Lemma~\ref{lem:border-interval} and \eqnumref{eq:border-return}};
-\node[box] (panels) at (2,1)
-   {\textbf{Panels}\\\ref{lem:panel-seed}, \ref{lem:scans}};
+\node[box] (scans) at (2,1)
+   {\textbf{Shared scans}\\\ref{lem:packets} $\to$ \ref{lem:scans}};
 \node[box,wide] (pack) at (3.5,1)
    {\textbf{Packing and transforms}\\Lemmas~\ref{lem:digits}, \ref{lem:pack} and~\ref{lem:transforms}};
-\node[box,wide] (seed) at (1.5,2)
-   {\textbf{Gains on one root}\\Lemma~\ref{lem:border-tail} and \eqnumref{eq:area-share}};
-\node[box] (list) at (2,3)
-   {\textbf{Short list}\\\ref{lem:border-seed}, \ref{lem:finite-list}, \ref{lem:scans}};
-\node[box] (integer) at (3,2.5)
-   {\textbf{Integer list}\\\ref{lem:map} $\to$ \ref{lem:base} $\to$ \ref{lem:improve}};
+\node[compact] (seed) at (1,2)
+   {\textbf{Gains}\\\ref{lem:border-tail} and \eqnumref{eq:area-share}};
+\node[compact] (panels) at (2,2)
+   {\textbf{Panels}\\Lemma~\ref{lem:panel-seed}};
+\node[compact] (list) at (2,2.95)
+   {\textbf{Short list}\\Lemma~\ref{lem:finite-list}};
+\node[compact] (integer) at (3,2)
+   {\textbf{Integer list}\\\ref{lem:map} $\to$ \ref{lem:base}};
+\node[compact] (combine) at (3,2.95)
+   {\textbf{Combining}\\Lemma~\ref{lem:improve}};
 \node[box] (general) at (4,2.5)
    {\textbf{Theorem~\ref{th:curved}}\\Fixed shapes};
 \node[result] (shapes) at (0,4)
@@ -824,7 +786,7 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
 \node[result] (threshold) at (1,4)
    {\textbf{Theorem~\ref{th:border-half}}\\Border rank\\Threshold};
 \node[result] (fixed) at (2,4)
-   {\textbf{Theorem~\ref{th:fixed}}\\$O(N^2)$ work\\Fixed $\beta<1/2$};
+   {\textbf{Theorem~\ref{th:fixed}}\\$O(N^2)$ work\\Both ranks\\$(1+o(1))N^2$};
 \node[result] (below) at (3,4)
    {\textbf{\ref{th:scalar} and~\ref{th:rank}}\\Circuit costs\\Gap bounds};
 \node[result] (above) at (4,4)
@@ -836,25 +798,31 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
    node[input]{Three gains\\(Lemma~\ref{lem:border-gains})} (shapes.north);
 \draw[edge] (seed.south -| threshold) --
    node[input]{Balancing\\and symmetry} (threshold.north);
-\foreach \src/\dest in {pack/integer,pack/general,seed/list}
+\foreach \src/\dest in {pack/integer,pack/general,scans/panels,integer/combine}
   \draw[edge] (\src.south -| \dest) -- (\dest.north);
 \draw[edge] (copies.south -| threshold) -- (seed.north -| threshold);
-\draw[edge] (panels) -- (seed.north -| panels);
-\foreach \src/\dest in {list/fixed,integer/below,general/above}
+\draw[edge] ([xshift=25pt]scans.south) -- ++(0,-7pt) -| ([xshift=-24pt]integer.north);
+\draw[edge] (scans.west) -- (1.5,1) |- (list.west);
+\draw[edge,preaction={draw=white,line width=3pt,-}] (panels.west) -- (seed.east);
+\draw[edge] (panels.east) -- (2.5,2) -- (2.5,3.37) -| ([xshift=26pt]fixed.north);
+\fill[black!75] (2.5,2.95) circle[radius=1pt];
+\draw[edge] (2.5,2.95) -- (combine.west);
+\foreach \src/\dest in {list/fixed,combine/below,general/above}
   \draw[edge] (\src) -- (\dest);
 \end{tikzpicture}}
 \par\medskip
 {\small\noindent
-Section~\ref*{sec:border-rank} explains the two width tests.
-One root with equal target probabilities gives Lemma~\ref{lem:border-seed}.
-Balancing between roots, symmetry and the Littlewood--Offord
-inequality give Theorem~\ref{th:border-half}.
+For fixed $0\le\beta<1/2$, Theorem~\ref{th:fixed} bounds rank and
+border rank. Both are at least $N^2$ since one column gives a
+flattening $u^h I_{N^2}+O(u^{h+1})$ of full rank over $F(u)$.
+Lemma~\ref{lem:finite-list} applies the work register of
+\cite{uznanski-2026-min-max} to the first forms of \cite{zhou-wang-2026-rectangular-rings}.
+Balancing, symmetry and Littlewood--Offord give Theorem~\ref{th:border-half}.
 Only Theorem~\ref{th:border} uses the Poisson process of Lemma~\ref{lem:border-gains}.
 Lemmas~\ref{lem:harmonic} and~\ref{lem:digits} reuse the gain table in
 Lemma~\ref{lem:ordinary} and the agreement test in Lemma~\ref{lem:border-interval}, respectively.
-In Appendix~\ref{app:map}, Lemmas~\ref{lem:layers} and~\ref{lem:map}
-build the graded circuit for Lemma~\ref{lem:base}. Stopping its expansion
-uses Lemma~\ref{lem:scans} with the encoder of Lemma~\ref{lem:packets}.
+Lemmas~\ref{lem:layers} and~\ref{lem:map} build the graded
+circuit for Lemma~\ref{lem:base}.
 Both integer constructions give Theorem~\ref{th:integral}, hence the
 Word RAM bounds in Theorem~\ref{th:ram} and
 Propositions~\ref{prop:ram-gap} and~\ref{prop:ram-ring}.\par}
@@ -864,9 +832,9 @@ Propositions~\ref{prop:ram-gap} and~\ref{prop:ram-ring}.\par}
 We prove Lemma~\ref{lem:panel-seed} by computing selected rows
 of a tensor power on many arrays. For the panels these rows are
 sums over free digits. Lemma~\ref{lem:scans} gives the common
-cost bound. Lemma~\ref{lem:finite-list} uses it for rows with
-an atypical sum of indices in each basis, and Lemma~\ref{lem:base}
-uses it for words crossing a grade threshold.
+cost bound. Lemma~\ref{lem:finite-list} uses it for words with many
+extra forms and Lemma~\ref{lem:base} for words crossing a grade
+threshold.
 
 \subsection*{Computing the selected rows}
 \begin{lemma}[Shared scans]\label{lem:scans}
@@ -876,19 +844,14 @@ $s_i\le R$ with $\sum_i e^{s_i}\le\rho m$ for fixed $0<\rho<1$.
 For $0<\gamma\le R$, at most $(\rho m e^{-\gamma})^d$ rows of
 $\bigotimes_j A_j$ have total score at least $\gamma d$.
 They cost $O_\rho(Bm^d L R/\gamma)$ operations on $B\ge d$ arrays.
-
-For matrices over $F[u]$ of fixed sizes and bounded degrees, with
-$R,\gamma$ fixed, all coefficients of these rows can be evaluated
-on the same arrays in $O(Bm^d)$ field operations.
 \end{lemma}
 \begin{proof}
 Weights multiply, giving the count. Scan the factors in cyclic
 order, keeping prefixes with nonnegative partial scores. At depth
 $j$ each surviving prefix weighs at least one, so at most
 $(\rho m)^j m^{d-j}$ positions remain. The next step costs
-$O(L)$ per position, or $O(j+1)$ in the polynomial case since
-the degrees so far are $O(j)$. Summing the geometric series
-gives $O(m^d L)$ or $O(m^d)$ per scan.
+$O(L)$ per position. Summing the geometric series gives
+$O_\rho(m^d L)$ per scan.
 
 For a cyclic form of Pliss's lemma~\cite[Lem.~3.1]{alves-bonatti-viana-2000-srb},
 repeat the word periodically. For partial sums $S_i$ put
@@ -900,9 +863,8 @@ for $\chi=\gamma/R$.
 Use Lemma~\ref{lem:packets} on batches of $\Theta(d)$ arrays,
 padding the last batch. Encode entrywise and scan packet $i$
 from start $i$. There are $O(d/\chi)$ scans per batch. Recover
-each row by linearity from its successful starts, the same for
-all its coefficients. Even with $O(d)$ coefficients per row,
-decoding costs $O(d^2(\rho m)^d)=O(dm^d)$ per batch.
+each row by linearity from its successful starts. Decoding
+costs $O(d(\rho m)^d)$ per batch.
 \end{proof}
 
 \subsection*{From digit sums to panels}
@@ -1120,6 +1082,7 @@ Once the moves are chosen, set each starting length to one plus
 the sum of the decreases assigned to that leg. This ensures
 $b\ge1$ and leaves a scalar at the end.
 
+\clearpage
 \subsection*{What a batch gains}
 A \emph{batch} consists of $s$ identical factors split together.
 Write $0$ for the ordinary block and $1$ for exchange.
@@ -1267,8 +1230,6 @@ to exchanged outputs. The quotient gives the exchanged block since
 
 At each split of Lemma~\ref{lem:split} we subdivide an interval
 of copies. Three convolutions then test agreement across many moves.
-For Lemma~\ref{lem:border-seed} one root with equal target
-probabilities suffices. Almost all histories give enough columns.
 For Theorem~\ref{th:border-half} we adjust the proportions between
 roots to fit the two sides of the first input. A fraction $1/2-o(1)$
 of the histories reach the threshold, accounting for the factor two.
@@ -1551,33 +1512,8 @@ large $C_3$. Share the right input across strips and crop to $M$ rows.
 Lemma~\ref{lem:panel-seed} charges at most $(1+O(1/x))MP'/\alpha$
 terms for the initial panels.
 
-\subsection*{One root below the threshold}
-
-\borderseed*
-\begin{proof}
-Take $M=P'=b$, $x=2\log b$ and $d=\lceil x^{2/3}\rceil$.
-Use one root with $n=\lfloor x-4d\rfloor$, $\sigma=1/2$ and
-groups of $\lceil\sqrt x\rceil$ intervals, shortening the last.
-Since $q=O(\sqrt x)$, the shift $\Delta$, $\log H$ and each group's
-$\log P_t$ are $O(\sqrt x\,\ell)=o(d)$. Interpolation leaves
-$w=x-2d-n\ge2d$ bits, enough for the copy requirement at every step.
-By Lemma~\ref{lem:ordinary} gains are nonnegative, so all log sizes
-stay at least $\theta d-1-\Delta-O(q/F_0)>2\log H$.
-
-By Lemma~\ref{lem:border-tail}, except with probability $O(x^{-5})$,
-\[
-    (G_Y,G_Z,G_X)=(n/2,n/2,n/4)+O(\sqrt{x\ell}).
-\]
-Each side has $x/2-d+o(d)$ bits and $\log K\ge x/4-d-o(d)$.
-Thus the blocks fit with $k=\lfloor 2^{x/4-2d}\rfloor$ columns.
-Including the group tests gives $\alpha=1-O(x^{-4})$, hence
-$(1+O(1/x))b^2$ terms. Interpolating at $1,v,v^2,\ldots$ over
-$F(v)$ bounds the degrees in terms of $b$ alone.
-\end{proof}
-
-This completes the proof of Theorem~\ref{th:fixed}.
-
-\subsection*{Several roots at the threshold}
+\clearpage
+\subsection*{Reaching the threshold}
 
 We adjust the targets after each root to leave only $O(\ell^3)$ bits unused.
 
@@ -1657,11 +1593,12 @@ Writing $T_*=\sum T$, we have proved
                   \log K\ge\kappa T_*-O(\ell^3).
 \end{equation}
 
-For example, in the square case $\sum_{\rm roots}\sqrt n=O(\sqrt x)$
-by geometric decrease. Summing Lemma~\ref{lem:border-tail} gives
-$T_*=x+O(\sqrt{x\ell})$ on the same event. Thus the construction
-also gives $(1+O(1/x))N^2$ terms at log width $x/2-C\sqrt{x\ell}$
-for large $C$.
+For square sides we also obtain the bound just below the threshold
+in Section~\ref*{sec:border-rank}. Geometric decrease gives
+$\sum_{\rm roots}\sqrt n=O(\sqrt x)$, so Lemma~\ref{lem:border-tail} gives
+$T_*=x+O(\sqrt{x\ell})$ on the same event. By~\eqnumref{eq:border-step}
+we can take $\alpha=1-O(x^{-3})$ at log width $x/2-C\sqrt{x\ell}$
+for large $C$, giving $(1+O(1/x))N^2$ terms by~\eqnumref{eq:area-share}.
 
 \paragraph{The width test at the threshold.}
 \borderrankthreshold*
@@ -1719,6 +1656,7 @@ at the end. At each split exchange with probability $t$.
 With $a=-\log(1-t)$ the gain is $2a$ on an ordinary outcome
 and $a$ on an exchange.
 
+\clearpage
 \begin{lemma}\label{lem:border-gains}
 Partition the $n$ intervals into consecutive groups in advance.
 There is a schedule and a starting output for which the following
@@ -2755,9 +2693,8 @@ Applying the vector maps one factor at a time costs $t(m_0 e^{O(d)})^t=m e^{O(q)
 \cite[\S3.1]{alman-yu-2025-leading-constant}.
 
 \paragraph{Where to stop.}
-As in Section~\ref*{sec:scalar}, a slot of the powered circuit
-is a word of $t$ slots. Center each grade $G_i$ at its array
-mean to get $Z_i$. This preserves grade changes since the arrays
+A slot of the powered circuit is a word of $t$ slots. Center each
+grade $G_i$ at its array mean to get $Z_i$. This preserves grade changes since the arrays
 stay separate during the sequence. Put $\gamma=d/n^2$.
 At every stage of each sequence, including both endpoints, save
 the words satisfying

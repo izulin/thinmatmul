@@ -1173,6 +1173,8 @@ import Paper
 #check ThinMatmul.Border.Tree.error
 #check ThinMatmul.Border.Tree.partition
 #check ThinMatmul.Border.Ranked.iff
+#check ThinMatmul.Border.Ranked.area
+#check ThinMatmul.Border.fixed_rank
 #check ThinMatmul.Border.border_seed
 #check ThinMatmul.OneGrid.finite_list
 #check ThinMatmul.OneGrid.Square.product_eq
@@ -1553,6 +1555,8 @@ import Paper
 #print axioms ThinMatmul.Border.Tree.error
 #print axioms ThinMatmul.Border.Tree.partition
 #print axioms ThinMatmul.Border.Ranked.iff
+#print axioms ThinMatmul.Border.Ranked.area
+#print axioms ThinMatmul.Border.fixed_rank
 #print axioms ThinMatmul.Border.border_seed
 #print axioms ThinMatmul.OneGrid.finite_list
 #print axioms ThinMatmul.OneGrid.Square.product_eq

@@ -1,4 +1,9 @@
-# Section 3 and the border rank proofs in Appendix C
+# The polynomial proof of Theorem 1.1 and the border rank proofs in Appendix C
+
+This guide follows [the earlier Section 3](https://github.com/izulin/thinmatmul/blob/e922bf6c181bb0025560e58036aafc817cf1a327/main.pdf#page=6).
+Its Lemma 3.1 gives a polynomial formula. In the [current paper](../../main.pdf#page=6)
+Lemma 3.1 gives exact rank as a consequence of Theorem 1.1, and Lemma 3.2
+uses a work register. Both proofs use the same panel argument.
 
 [SectionThreeCircuit.lean](SectionThreeCircuit.lean) proves
 `ThinMatmul.SectionThree.polynomial_fixed`. Fix 0 ≤ β < 1/2. Lean chooses
