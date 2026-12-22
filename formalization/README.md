@@ -1,6 +1,6 @@
 # Lean formalization of thin matrix multiplication
 
-[Paper](../main.pdf) · [Proof map](../main.pdf#page=12) · [Lean theorem guide](lean/PROOF-MAP.md)
+[Paper](../main.pdf) · [Proof map](../main.pdf#page=12) · [Lean theorem guide](lean/PROOF-MAP.md) · [Pathway research](https://pathway.com/research/)
 
 Start with the [guide to Section 3 and Appendix C](section-three/README.md).
 

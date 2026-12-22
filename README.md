@@ -1,6 +1,6 @@
 # Thin Matrix Multiplication in O(N²) Time
 
-Przemysław Uznański · Pathway · 16 December 2026
+Przemysław Uznański · **[Pathway](https://pathway.com/)** · 16 December 2026
 
 [Paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Proof map](main.pdf#page=12) · [Lean formalization](formalization/README.md)
 
@@ -61,6 +61,15 @@ over presented finite fields of size $Q \leq N^C$ for fixed $C$.
 For fixed $0 \leq \beta < 1/2$ it takes $O(N^2\log Q/\log N)$ time,
 including preprocessing. This is [optimal](formalization/lean-real/InputOptimal.lean)
 up to a constant factor for reading the packed input.
+
+## Related research
+
+The earlier paper [Rectangular matrix multiplication from polynomial products](https://github.com/izulin/rectmatmul)
+shows that the exponent is two for $0 \leq \beta \leq 1/2$ over fields of
+characteristic zero. For fixed $0 \leq \beta < 1/2$, the present paper
+gives an $O(N^2)$ operation bound over every field.
+
+[More research at pathway.com](https://pathway.com/research/)
 
 ## Reproducing the results
 
