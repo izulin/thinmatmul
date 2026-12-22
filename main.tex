@@ -170,10 +170,10 @@ of $N$. Each panel uses $(1+o(1))$ bilinear products per block entry.
 
 \paragraph{Where the short list comes from.}
 Start with any exact formula for $\sqrt b$ columns using $b^{2+o(1)}$
-products. In a fixed tensor power we express each first form as a
-short sum of entries and a few auxiliary forms. In a second power
-we expand the auxiliary forms unless too many occur in the same
-term. We evaluate the few remaining forms by shared scans.
+products. In a tensor power we follow each first form back to
+input entries, stopping at a few intermediate values. The rows
+we save are selected by a count of ones in a binary register.
+This lets us compute them by the same shared scans as the panels.
 
 \paragraph{At and above the threshold.}
 Below the threshold the gap $1/2-\beta$ leaves room for panels.
@@ -337,24 +337,8 @@ panels contribute $O(b_1b_2u^{-\theta/2})$ panel areas. Thus
 Each panel costs $O(u_1u_2)$ work. The vector maps cost at most
 $b_1b_2u^{\theta/2}\max_i u_i=O(b_1b_2u_1u_2)$ operations.
 
-\paragraph{How many terms?}
-Theorem~\ref{th:fixed} implies a sharp rank bound near the threshold.
-
-\begin{lemma}[Almost one term per entry]\label{lem:border-seed}
-For every sufficiently large integer $b$ there is an integer
-$k=b^{1/2-o(1)}$ such that $\mm bbk$ has rank at most
-$(1+o(1))b^2$ over every field, with uniform errors.
-\end{lemma}
-\begin{proof}
-Choose $b_j\uparrow\infty$ so the bilinear circuit of
-Theorem~\ref{th:fixed} at $\beta=1/2-1/j$, $j\ge3$, uses at most
-$(1+1/j)b^2$ products for $b\ge b_j$. Take
-$k=\lfloor b^{1/2-1/j}\rfloor$ for the largest $j$ with $b_j\le b$.
-\end{proof}
-
-To prove Theorem~\ref{th:fixed} we need this leading constant only
-for $g$ in~\eqnumref{eq:relative}. We will prove the next lemma
-starting with $b^{2+o(1)}$ terms at $\sqrt b$ columns.
+Only the number $g$ of distinct first forms needs leading constant
+one. We can afford a small power of slack in the term count.
 
 \begin{lemma}[Short list of first forms]\label{lem:finite-list}
 Fix $0<\eta<1/2$. For every sufficiently large $L$ and every field
@@ -386,84 +370,62 @@ $O_\delta(B^2u^2)=O_\delta(N^2)$ operations, and the panels and
 vector maps cost $O(N^2)$ as above. For bounded $N$ multiply directly.
 \end{proof}
 
-\subsection*{Building the short list in two powers}
-
-A fixed power makes each first form a short sum from a common
-list. A growing power lets us evaluate the list in linear work.
-
-\paragraph{A work register.}
-We use \cite[Lemma~3.1]{uznanski-2026-min-max}, based on
-\cite[Lemma~8.2]{openai-2026-exact-matrix-exponents}.
-For every $\epsilon>0$ there are an integer $k$ and $0<\Delta<1$
-such that for all large $t$, setting $T=2^{kt}$, every square
-matrix $A$ of side $2^t$ over a field or the integers satisfies
-\[
-       A^{\otimes k}=S\begin{pmatrix} I_T\\ E\end{pmatrix},
-       \qquad
-       E\text{ has at most }T^{1-\Delta}\text{ rows},
-       \qquad
-       S\text{ has at most }T^\epsilon\text{ nonzeros per row}.
-\]
-The lemma in \cite{uznanski-2026-min-max} is stated modulo a prime
-power. Its proof uses only ring operations. Index the array by $k$
-registers of $t$ bits. Apply $A$ to the first register, swap each
-other register into the first in turn and apply $A$ there, then
-undo the cyclic permutation by reindexing. Each bit swap uses only
-sums, differences and signs. The rows of $E$ give the values saved
-at exceptional addresses. Expanding an output back to the first
-saved value on each path or to the input gives its row of $S$.
-The counts of addresses are independent of the coefficients.
-
 \begin{proof}[Proof of Lemma~\ref{lem:finite-list}]
-Put $a=\eta/4$ and take $k,\Delta$ above for $\epsilon=a/4$.
-Choose $0<\nu<\min(\Delta,a/4)$. For all large squares $b$,
-Zhou and Wang~\cite[Thm.~1.1]{zhou-wang-2026-rectangular-rings}
-give an integer bilinear formula for $\mm bb{\sqrt b}$ with
-$R\le b^{2+\nu/2}$ terms, by permuting the legs and absorbing the
-constant with exponent slack.
+Put $\epsilon=\eta/8$. We use the work register of
+\cite[Lemma~8.2]{openai-2026-exact-matrix-exponents} with the stopping
+rule of \cite[Lemma~3.1]{uznanski-2026-min-max}. Fix $k>4/\epsilon$
+registers and then a sufficiently small weight tolerance $\rho>0$.
 
-\paragraph{The fixed power.}
-Pad the $R\times b^2$ matrix of first forms with zeros to side
-$2^t$ for $t=\lceil\log R\rceil$. Set the added inputs to zero.
-Put $D=b^k$. Since $R\ge b^2$, for large $b$ we have
-$D^2\le T=2^{kt}\le (2R)^k\le D^{2+\nu}$.
-Use the factorization above on the $k$th power. For each nonzero
-$S_{ij}$ in a retained row $i$, pair the $j$th form in the list of
-entries and rows of $E$ with the $i$th right form scaled by
-$S_{ij}$. Keep the $i$th output matrix. This gives
-$\mm DD{\sqrt D}$ with at most
+For a large fixed square $b$, take the integer formula of Zhou and
+Wang~\cite[Thm.~1.1]{zhou-wang-2026-rectangular-rings} for
+$\mm bb{\sqrt b}$ with $R=b^{2+o(1)}$ terms, permuting the legs.
+Pad its matrix $A$ of first forms with zeros to side $2^t$,
+$t=\lceil\log R\rceil$. Take the $kd$th tensor power of the formula
+with $d$ maximal such that $B=b^{kd}\le L$. Then
+$K=\sqrt B\ge L^{1/2-\eta}$ for large $L$.
+
+\paragraph{Which values to save.}
+Index $T=2^{ktd}$ positions by $k$ registers of $td$ bits each.
+Apply $A^{\otimes d}$ to the first register. Swap each other
+register into the first in turn and apply the same map there.
+Undo the final permutation by reindexing. For each swap apply three
+shears on the bit pairs $01,10$ and a sign, one stage at a time
+across all positions. Before and after each shear save the values
+where the partner register has Hamming weight outside $td/2\pm\rho td$.
+
+Expand each row backwards, stopping each path at the first saved
+value or input. Count the first register and the one at an interrupted
+swap freely. In every other register at most $6\rho td$ bits change,
+since each shear changes weight monotonically by at most $2\rho td$
+inside the band. Thus there are at most $O(k^2)T^{2/k+H_2(6\rho)}\le
+T^\epsilon$ distinct terms per row by the binary entropy bound.
+The swaps use only sums, differences and signs over any field.
+
+\paragraph{How to compute them.}
+Read the registers by columns, taking $t$ bits from each register
+per column. At each saving point the map before stopping is
+$P^{\otimes d}$ for a fixed matrix $P$ with $m=b^{2k}$ columns and
+$2^{kt}$ rows. Indeed the padded maps and swap stages act identically
+and independently on all $d$ columns. Padded inputs are zero.
+
+Let $w$ count the ones in the tested register of a row of $P$.
+Use the two scores $s=\pm4\rho(w-t/2)-3\rho^2t$. Each saved row
+has total score at least $\rho^2td$ for one sign. For either sign,
 \[
- R^k T^\epsilon\le T^{1+\epsilon}\le D^{2+a}
- \quad\text{terms and}\quad
- T^{1-\Delta}\le D^{2-\Delta}\quad\text{extra first forms}.
+ \sum e^s=2^{kt}e^{-3\rho^2t}\cosh(2\rho)^t
+ \le 2^{kt}e^{-\rho^2t}\le m/2
 \]
-Fix $b$ large enough that also $D^\Delta\ge 2^{4/a}$.
-All choices so far are independent of $L$ and the field.
+since $\cosh x\le e^{x^2/2}$ and $t=(2+o(1))\log b$ for large $b$.
+As $P$ has fixed cost, Lemma~\ref{lem:scans} on at least $\log L\ge d$
+arrays computes the saved forms in $O_\eta(m^d)$ work per array.
+There are $O(k)m^d 2^{-d}$ of them, a power saving since $m^d=B^2$ and $d=\Theta_\eta(\log L)$.
 
-\paragraph{The growing power.}
-Choose $d$ maximal with $B=D^d\le L$. For large $L$ the $d$th
-power supplies $K=\sqrt B\ge L^{1/2-\eta}$ columns since $B>L/D$.
-A first form is a word of $d$ letters from the $D^2$ entries and
-the extra forms. Mark the extra letters. With fewer than $ad$ marks,
-expand every marked letter into entries, moving coefficients to the
-right. This gives at most $D^{2ad}=B^{2a}$ terms per original term.
-
-Keep the words with at least $ad$ marks. Apply Lemma~\ref{lem:scans}
-with $m=D^2$ to the fixed matrix listing the entries and extra
-forms. Its cost depends only on $\eta$. Give entries score $-2\ln2$ and extra forms score $(4/a-2)\ln2$. The
-sum of exponential weights is at most
-$D^2/4+D^{2-\Delta}2^{4/a}/4\le D^2/2$.
-Each kept word scores at least $2d\ln2$, so there are at most
-$B^2 8^{-d}$ such words. Their evaluation costs $O_\eta(B^2)$
-per array on at least $\log L\ge d$ arrays. Since
-$d=\Theta_\eta(\log L)$ this gives the required power saving.
-
-The term count is at most $B^{2+a}B^{2a}=B^{2+3a}$. Evaluate
-the fixed right and output maps one digit at a time. Each step
-costs $O_\eta(B^{2+a})$ since all $d$ dimensions are at most
-$D^{2+a}$. Scaling the right forms and adding the expanded products
-back together costs $O(B^{2+3a})$. Thus the vector work is at most
-$B^2 L^\eta$ for large $L$.
+Move the collected coefficients to the right forms and sum the
+expanded products before the output map. This takes $O(T^{1+\epsilon})$
+operations and at most $T^{1+\epsilon}\le B^{2+\eta/2}$ products
+for large $b$. The right and output maps cost $O_\eta(dR^{kd})$
+one factor at a time since each leg size is at most $R$.
+Thus the vector work is at most $B^2L^\eta$.
 \end{proof}
 
 \paragraph{What the exponent supplies.}
@@ -472,7 +434,7 @@ terms for $b^{\gamma+o(1)}$ columns, $0<\gamma\le1$.
 For $0\le\beta<\gamma$ choose $0<\tau<1$ and
 $\eta=\theta\tau/4$ with $(1-\tau)(\gamma-\eta)>\beta$.
 Fix $b$ with at least $b^{\gamma-\eta/2}$ columns and the same
-rank slack as above. The growing power then gives
+rank slack as above. The same power gives
 $K\ge B^{\gamma-\eta/2}\ge L^{\gamma-\eta}$ for large $L$.
 Taking $L=N^{1-\tau}$ gives both bounds of Theorem~\ref{th:fixed}.
 
@@ -485,8 +447,9 @@ stopping the expansion at selected intermediate forms.
 
 \section{Border rank below and at the threshold}\label{sec:border-rank}
 
-How much width do we lose by asking for almost one term per entry?
-Lemma~\ref{lem:border-seed} leaves the rate unspecified.
+Theorem~\ref{th:fixed} gives rank $(1+o(1))N^2$ at width $N^{1/2-o(1)}$
+uniformly over fields by letting $\beta$ approach $1/2$ sufficiently
+slowly. How close can we get in border rank?
 Write $x=\log N$ and $\ell=\log x$. Appendix~\ref{app:border}
 gives a polynomial formula with $(1+O(1/x))N^2$ terms at log
 width $x/2-C\sqrt{x\ell}$. At the full $x/2$ the same construction
@@ -774,7 +737,7 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
 \node[compact] (panels) at (2,2)
    {\textbf{Panels}\\Lemma~\ref{lem:panel-seed}};
 \node[compact] (list) at (2,2.95)
-   {\textbf{Short list}\\Lemma~\ref{lem:finite-list}};
+   {\textbf{Saved rows}\\Lemma~\ref{lem:finite-list}};
 \node[compact] (integer) at (3,2)
    {\textbf{Integer list}\\\ref{lem:map} $\to$ \ref{lem:base}};
 \node[compact] (combine) at (3,2.95)
@@ -815,8 +778,9 @@ rectangular matrix multiplication over arbitrary rings}. 2026.
 For fixed $0\le\beta<1/2$, Theorem~\ref{th:fixed} bounds rank and
 border rank. Both are at least $N^2$ since one column gives a
 flattening $u^h I_{N^2}+O(u^{h+1})$ of full rank over $F(u)$.
-Lemma~\ref{lem:finite-list} applies the work register of
-\cite{uznanski-2026-min-max} to the first forms of \cite{zhou-wang-2026-rectangular-rings}.
+Lemma~\ref{lem:finite-list} uses shared scans to evaluate the rows
+saved by the work register of \cite{uznanski-2026-min-max} on the first
+forms of \cite{zhou-wang-2026-rectangular-rings}.
 Balancing, symmetry and Littlewood--Offord give Theorem~\ref{th:border-half}.
 Only Theorem~\ref{th:border} uses the Poisson process of Lemma~\ref{lem:border-gains}.
 Lemmas~\ref{lem:harmonic} and~\ref{lem:digits} reuse the gain table in
@@ -832,8 +796,8 @@ Propositions~\ref{prop:ram-gap} and~\ref{prop:ram-ring}.\par}
 We prove Lemma~\ref{lem:panel-seed} by computing selected rows
 of a tensor power on many arrays. For the panels these rows are
 sums over free digits. Lemma~\ref{lem:scans} gives the common
-cost bound. Lemma~\ref{lem:finite-list} uses it for words with many
-extra forms and Lemma~\ref{lem:base} for words crossing a grade
+cost bound. Lemma~\ref{lem:finite-list} uses it for exceptional
+register weights and Lemma~\ref{lem:base} for words crossing a grade
 threshold.
 
 \subsection*{Computing the selected rows}

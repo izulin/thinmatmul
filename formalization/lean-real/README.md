@@ -6,7 +6,9 @@ Start with [Theorem11.lean](Theorem11.lean) for Theorem 1.1 over
 an arbitrary Mathlib field, stated with ordinary matrices, real powers
 and a natural-number floor. [RankLower.lean](RankLower.lean) proves
 the lower bound for one column. [OneGridFinal](OneGridFinal.lean)
-gives the short list of Lemma 3.2.
+gives the short list of [Lemma 3.1](../../main.pdf#page=6) via the integer
+construction. The near-threshold rank statement in [SeedAlmost](SeedAlmost.lean)
+now opens [Section 4](../../main.pdf#page=7).
 
 This project imports the [discrete proof](../lean/README.md) by relative
 path and pins Mathlib in `lake-manifest.json`. Keep the two directories

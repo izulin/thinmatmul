@@ -1,9 +1,10 @@
 # The polynomial proof of Theorem 1.1 and the border rank proofs in Appendix C
 
 This guide follows [the earlier Section 3](https://github.com/izulin/thinmatmul/blob/e922bf6c181bb0025560e58036aafc817cf1a327/main.pdf#page=6).
-Its Lemma 3.1 gives a polynomial formula. In the [current paper](../../main.pdf#page=6)
-Lemma 3.1 gives exact rank as a consequence of Theorem 1.1, and Lemma 3.2
-uses a work register. Both proofs use the same panel argument.
+Its Lemma 3.1 gives a polynomial formula and Lemma 3.2 constructs a short list.
+In the [current paper](../../main.pdf#page=6) the short list is Lemma 3.1.
+It uses a work register and shared scans in one tensor power. Both proofs
+use the same panel argument.
 
 [SectionThreeCircuit.lean](SectionThreeCircuit.lean) proves
 `ThinMatmul.SectionThree.polynomial_fixed`. Fix 0 ≤ β < 1/2. Lean chooses
@@ -29,7 +30,7 @@ both compiled projects and their pinned dependencies. The parent
 
 The first entries start in `ThinMatmul`. The threshold uses `ThinMatmul.Border.Grow` and the clock uses `ThinMatmul.Border.Refresh`.
 
-| Paper | Where to read the proof |
+| Earlier numbering | Where to read the proof |
 |---|---|
 | Lemma 3.1 | [Border.Grow.One.one_bound](SectionThreeSeed.lean) starts with narrow panels and a single root with equally likely targets. [Border.uniform_border_seed_limit](SectionThreeUniform.lean) gives the two vanishing errors and a degree bound common to every field. |
 | A basis for each word | [bounded_bases](SectionThreeBasis.lean) perturbs the first matrix, clears the denominators for all bases at once and bounds the degrees. [rare_positions](SectionThreeLetters.lean) bounds the positions outside the most frequent letters. |

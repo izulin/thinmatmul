@@ -1,10 +1,10 @@
 # Lean formalization of thin matrix multiplication
 
-[Paper](../main.pdf) · [Proof map](../main.pdf#page=12) · [Lean theorem guide](lean/PROOF-MAP.md) · [Pathway research](https://pathway.com/research/)
+[Paper](../main.pdf) · [Proof map](../main.pdf#page=11) · [Lean theorem guide](lean/PROOF-MAP.md) · [Pathway research](https://pathway.com/research/)
 
 Start with the [guide to Section 3 and Appendix C](section-three/README.md).
 
-* [Theorem 1.1](section-three/SectionThreeCircuit.lean) uses a polynomial proof of Lemma 3.2. The paper now constructs the list with a work register.
+* [Theorem 1.1](section-three/SectionThreeCircuit.lean) uses a polynomial construction of the short list in Lemma 3.1. The paper computes the list by shared scans of a work register.
 * [Border.fixed_rank](lean-real/SeedAlmost.lean) proves that rank and border rank are both $(1+o(1))N^2$ for each fixed $0\le\beta<1/2$.
 * [Theorem 1.3](section-three/SectionThreeThreshold.lean) halves the remaining budget and clips the target proportion using the accumulated grid shift.
 * [Theorem 1.4](section-three/SectionThreePoissonFinal.lean) uses continuous Poisson spacings and the count match from Lemma C.3.

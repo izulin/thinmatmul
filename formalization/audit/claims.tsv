@@ -1,10 +1,9 @@
-th:fixed	fixed_width	Proved over every field. Independent three-run proof in BudgetTransfer.three_run_fixed. Border.fixed_rank and Border.Ranked.area give matching ordinary and border rank bounds for fixed exponents below 1/2
+th:fixed	fixed_width	Proved over every field. Independent three-run proof in BudgetTransfer.three_run_fixed. Border.fixed_rank and Border.Ranked.area give matching ordinary and border rank bounds for fixed exponents below 1/2. Border.border_seed gives the consequence in Section 4 with independent width and rank tolerances
 cor:above	Aspect.above	One constant for 1/2 ≤ β ≤ B for every B ≥ 1/2. Includes the ceiling, the floor and shorter widths
 th:border-half	Border.Grow.border_threshold	Leading constant 2 with error O(x^(-1/2) log₂(2+x)^3), uniformly over fields and compact aspect intervals with all three ceilings. Border.Grow.border_square, border_floor_bound and error_tendsto give the square specialization, rounded widths and limit
 th:border	Border.all_shapes	All positive integer sides in sorted order over every field, with an absolute error constant. Border.square_bound specializes to the square
 prop:two	two_columns	Two-column identity and finite costs
 lem:panel-seed	Panel.narrow_panels	Finite work and product estimates
-lem:border-seed	Border.border_seed	Two arbitrary tolerances, degree zero, uniform over fields. Uses the independent arithmetic upper bound
 lem:finite-list	OneGrid.finite_list	Joint work and padding on one square grid via the independent products in D.3, an alternative to the work register in Section 3
 th:ram	WordRAM.charged_times	WordRAM.both_charged covers both square orientations. Aspect.Mesh.Field.generated covers general shapes, setup and queries under the stated tariffs. WordRAM.Input.optimal gives the matching lower bound on reading packed input. WordRAM.Fixed.clock gives the exact fixed-point products. WordRAM.ResidueLayout.d_one includes packing and unpacking in the coefficient layout
 prop:ram-gap	WordRAM.Uniform.field	WordRAM.Uniform.signed and WordRAM.Uniform.ring give the other two bounds. The starting size, word length factors, powers and exponential rate are fixed before the gap. The comparison of integer cutoffs is charged
